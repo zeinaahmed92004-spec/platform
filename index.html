@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة الوسائط والرسومات الرقمية</title>
+<meta name="claude:search" content="منصة تعليمية عربية لمادتي تكنولوجيا الوسائط الفائقة والرسومات التعليمية الرقمية. تعرض العروض التقديمية وبنك الأسئلة، ويضيف المحررون ملفات PDF أو روابط. تصميم تقني بالأزرق والسماوي والأبيض.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=El+Messiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f9ff;--card:#fff;--ink:#0a2350;--mute:#52698f;--blue:#1455d9;--sky:#38c6f4;--line:#cfe3f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#06132b;--card:#0d2147;--ink:#eaf5ff;--mute:#9fbbe0;--line:#1e3a6e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#06132b;--card:#0d2147;--ink:#eaf5ff;--mute:#9fbbe0;--line:#1e3a6e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;font-size:1.08rem;line-height:1.7}
+header{background:#0b3a9e;color:#fff;position:relative;overflow:hidden;padding:48px 20px 76px}
+header svg{position:absolute;inset:0;width:100%;height:100%;opacity:.45}
+.wrap{max-width:960px;margin:auto;position:relative}
+h1{font-size:clamp(1.6rem,5vw,2.7rem);font-weight:800;margin:0;line-height:1.4}
+header p{color:#c9edff;margin:8px 0 0}
+main{padding:0 20px 48px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:-36px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.subject{text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:4px 28px;padding:20px;font-weight:600;font-size:1.05rem}
+.subject em{display:block;font-family:Tajawal,Tahoma,sans-serif;font-style:normal;font-weight:400;font-size:1rem;margin:8px 0}
+.subject small{display:block;color:var(--mute);font-weight:400}
+.subject[aria-pressed=true]{background:linear-gradient(120deg,#1455d9,#0879b5);border-color:var(--sky);color:#fff}
+.subject[aria-pressed=true] small{color:#e0f6ff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 14px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 16px}
+.chip[aria-pressed=true],.primary{background:var(--blue);border:1px solid var(--blue);color:#fff}
+.primary{border-radius:8px;padding:8px 18px}
+#addBtn{margin-inline-start:auto}
+form{background:var(--card);border:2px solid var(--sky);border-radius:12px;padding:16px;display:grid;gap:10px;margin-bottom:16px}
+label{display:grid;gap:4px;font-size:.9rem}
+input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--sky);border-radius:10px;padding:14px}
+li b{flex:1;min-width:150px;overflow-wrap:anywhere}
+li span{color:var(--mute);font-size:.85rem}
+li a{color:#fff;background:var(--blue);padding:4px 16px;border-radius:8px;text-decoration:none}
+.del{background:none;border:0;color:var(--mute)}
+#msg{color:var(--mute);text-align:center;padding:24px}
+h1,.subject{font-family:'El Messiri',Tahoma,sans-serif}
+.subject,.chip,.primary,li,li a{transition:transform .2s,box-shadow .2s}
+.subject:hover,li:hover{transform:translateY(-5px);box-shadow:0 10px 24px #1455d940}
+.chip:hover,.primary:hover,li a:hover{transform:scale(1.07)}
+#q{flex:1 1 200px;width:auto;border-radius:99px;padding:8px 16px}
+li{animation:in .4s both}
+header circle{animation:pulse 2s infinite alternate}
+header path{stroke-dasharray:8 6;animation:flow 2s linear infinite}
+@keyframes in{from{opacity:0;translate:0 16px}}
+@keyframes pulse{to{opacity:.2}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.ico{display:block;width:150px;max-width:100%;height:90px;margin-bottom:8px;fill:#38c6f4;stroke:#38c6f4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;direction:ltr}
+.ico rect:not(.col){fill:#0b3a9e}
+.ico path{fill:none}
+.ico rect+path,.ico .pen path{fill:#fff}
+.link{stroke-dasharray:6 6;animation:flow 1.5s linear infinite}
+.node circle{animation:pulse 1.2s infinite alternate}
+.node circle:nth-child(2){animation-delay:.4s}
+.node circle:nth-child(3){animation-delay:.8s}
+.draw{stroke-dasharray:100;animation:draw 3s ease-in-out infinite alternate}
+.col{transform-box:fill-box;transform-origin:bottom;animation:grow 1.5s ease-in-out infinite alternate}
+.pen{animation:pen 3s ease-in-out infinite alternate}
+@keyframes draw{from{stroke-dashoffset:100}}
+@keyframes grow{from{transform:scaleY(.25)}}
+@keyframes pen{to{transform:translate(38px,14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#38c6f4"><path d="M0 130H60l30-30h50M0 40h40l25 25h35M400 120h-60l-20 20h-70M400 30h-90l-30 30h-40"/><g fill="#38c6f4"><circle cx="140" cy="100" r="4"/><circle cx="100" cy="65" r="4"/><circle cx="250" cy="140" r="4"/><circle cx="240" cy="60" r="4"/></g></svg>
+<div class="wrap"><h1>منصة الوسائط والرسومات الرقمية</h1><button type="button" class="chip" id="share" style="margin-top:12px">🔗 Share</button> <span id="shareMsg" role="status" style="user-select:all;overflow-wrap:anywhere"></span></div>
+</header>
+<main class="wrap">
+<div class="subjects">
+<button class="subject" data-s="hm" aria-pressed="true"><svg class="ico" viewBox="0 0 120 70" aria-hidden="true"><path class="link" d="M60 35L18 14M60 35L102 14M60 35L60 64"/><g class="node"><circle cx="18" cy="14" r="9"/><circle cx="102" cy="14" r="9"/><circle cx="60" cy="61" r="8"/></g><rect x="42" y="21" width="36" height="28" rx="6"/><path d="M55 28l13 7-13 7z"/></svg>تكنولوجيا الوسائط الفائقة<em>مادة تتناول تصميم بيئات تعلم تربط النصوص والصور والصوت والفيديو بروابط تفاعلية، فيتنقل المتعلم بين المعلومات حسب احتياجه وسرعته.</em><small></small></button>
+<button class="subject" data-s="gr" aria-pressed="false"><svg class="ico" viewBox="0 0 120 70" aria-hidden="true"><path class="draw" pathLength="100" d="M6 55C20 5 38 5 48 38S68 60 76 30"/><rect class="col" x="84" y="40" width="8" height="22"/><rect class="col" x="96" y="28" width="8" height="34" style="animation-delay:.3s"/><rect class="col" x="108" y="14" width="8" height="48" style="animation-delay:.6s"/><g class="pen"><path d="M20 24l20-20 8 8-20 20-11 3z"/></g></svg>الرسومات التعليمية الرقمية<em>مادة تتناول إنتاج الرسوم والمخططات والإنفوجرافيك بالأدوات الرقمية، وتوظيف أسس التصميم لتبسيط المفاهيم وتوضيحها للمتعلم.</em><small></small></button>
+</div>
+<div class="bar">
+<button class="chip" data-t="all" aria-pressed="true">🗂️ الكل</button>
+<button class="chip" data-t="pres" aria-pressed="false">📊 Presentations</button>
+<button class="chip" data-t="word" aria-pressed="false">❓ Question Bank</button>
+<input id="q" type="search" placeholder="🔍 ابحث عن محاضرة…" aria-label="بحث">
+</div>
+<ul id="list"></ul>
+<div id="msg"></div>
+</main>
+<script>
+// أضف ملفاتك هنا. subject: hm للوسائط الفائقة، gr للرسومات التعليمية. type: pres أو word
+const items=[
+  // {subject:'hm', type:'pres', title:'المحاضرة 1', link:'https://drive.google.com/...'},
+];
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+let sub='hm',type='all';
+function render(){
+  all('.subject').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.s===sub);b.querySelector('small').textContent='عدد الملفات: '+items.filter(i=>i.subject===b.dataset.s).length});
+  all('.chip[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===type));
+  const rows=items.filter(i=>i.subject===sub&&(type==='all'||i.type===type)&&i.title.toLowerCase().includes($('q').value.trim().toLowerCase()));
+  $('list').replaceChildren(...rows.map(i=>{
+    const li=document.createElement('li'),add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;li.append(e);return e};
+    add('b',i.title);add('span',i.type==='pres'?'📊 Presentation':'❓ Question Bank');
+    const a=add('a','فتح الملف');a.href=i.link;a.target='_blank';a.rel='noopener';
+    return li}));
+  $('msg').textContent=rows.length?'':$('q').value.trim()?'لا توجد نتائج لبحثك.':'لا توجد ملفات هنا بعد.';
+}
+all('.subject').forEach(b=>b.onclick=()=>{sub=b.dataset.s;render()});
+all('.chip[data-t]').forEach(b=>b.onclick=()=>{type=b.dataset.t;render()});
+$('q').oninput=render;
+$('share').onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.href);$('shareMsg').textContent='Link copied ✓'}catch(e){$('shareMsg').textContent=location.href}
+};
+render();
+</script>
+</body>
+</html>
