@@ -69,6 +69,23 @@ header path{stroke-dasharray:8 6;animation:flow 2s linear infinite}
 @keyframes pen{to{transform:translate(38px,14px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
+<style>
+#quizArea{margin:28px 0 10px;background:var(--card);border:2px solid var(--sky);border-radius:18px;padding:18px}
+#quizArea h2{margin:0 0 8px;color:var(--blue)}
+.quiz-tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.quiz-tools select{max-width:260px}
+.quiz-question{padding:14px 0;border-top:1px solid var(--line)}
+.quiz-question p{font-weight:700;margin:0 0 8px}
+.quiz-option{display:flex;align-items:center;gap:8px;margin:7px 0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.quiz-option input{width:auto}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.quiz-result{margin-top:16px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.quiz-correct{border-color:#1b9b62;background:#e8fff3;color:#145c3d}
+.quiz-wrong{border-color:#d66;background:#fff0f0;color:#8a2222}
+.quiz-note{color:var(--mute);font-size:.9rem}
+</style>
+
 </head>
 <body>
 <header>
@@ -88,6 +105,32 @@ header path{stroke-dasharray:8 6;animation:flow 2s linear infinite}
 </div>
 <ul id="list"></ul>
 <div id="msg"></div>
+
+<section id="quizArea" aria-labelledby="quizTitle">
+  <h2 id="quizTitle">🧠 اختبارات تفاعلية</h2>
+  <p class="quiz-note">اختاري المادة ونوع الأسئلة، ثم أجيبي واضغطي «تصحيح الاختبار» لمعرفة نتيجتك.</p>
+  <div class="quiz-tools">
+    <label>المادة
+      <select id="quizSubject">
+        <option value="hm">تكنولوجيا الوسائط الفائقة</option>
+        <option value="gr">الرسومات التعليمية الرقمية</option>
+      </select>
+    </label>
+    <label>نوع الأسئلة
+      <select id="quizType">
+        <option value="mcq">اختيار من متعدد</option>
+        <option value="tf">صح أو خطأ</option>
+      </select>
+    </label>
+  </div>
+  <div id="quizQuestions"></div>
+  <div class="quiz-actions">
+    <button class="primary" type="button" id="gradeQuiz">تصحيح الاختبار</button>
+    <button class="chip" type="button" id="resetQuiz">إعادة المحاولة</button>
+  </div>
+  <div id="quizResult" class="quiz-result" role="status" hidden></div>
+</section>
+
 </main>
 <script>
 // أضف ملفاتك هنا. subject: hm للوسائط الفائقة، gr للرسومات التعليمية. type: pres أو word
@@ -116,6 +159,85 @@ $('share').onclick=async()=>{
   try{await navigator.clipboard.writeText(location.href);$('shareMsg').textContent='Link copied ✓'}catch(e){$('shareMsg').textContent=location.href}
 };
 render();
+
+// بنك أسئلة تجريبي مستخرج من ملفات المادة المرفقة.
+const quizBank = {
+  hm: {
+    mcq: [
+      {q:"أي مما يلي يُعد من عناصر الوسائط المتعددة؟",o:["النص المكتوب","الأثاث","الطقس","المباني"],a:0},
+      {q:"ما الوظيفة الأساسية للنص المكتوب في الوسائط المتعددة؟",o:["نقل المعلومات والأفكار","زيادة حجم الملفات فقط","إيقاف التفاعل","استبدال جميع العناصر الأخرى"],a:0},
+      {q:"أي أمر برمجي يُستخدم لإدخال البيانات من المستخدم؟",o:["PRINT","LET","INPUT","RUN"],a:2},
+      {q:"يُستخدم الأمر PRINT في لغة BASIC من أجل:",o:["إسناد قيمة لمتغير","طباعة النص أو البيانات","إدخال البيانات","حذف النص"],a:1},
+      {q:"أي مما يلي يُعد مثالًا على الاستجابة النصية؟",o:["إدخال اسم المستخدم وكلمة المرور","تحريك صورة","تشغيل موسيقى","عرض فيديو"],a:0}
+    ],
+    tf: [
+      {q:"النص المكتوب أحد العناصر الأساسية في الوسائط المتعددة.",a:true},
+      {q:"يعمل النص دائمًا بصورة منفصلة عن الصور والأصوات ومقاطع الفيديو.",a:false},
+      {q:"يساعد النص في العناوين والتعليمات والتوضيحات داخل برامج الوسائط المتعددة.",a:true},
+      {q:"يُستخدم الأمر LET لإدخال البيانات من المستخدم.",a:false},
+      {q:"تساعد القوائم Menus المستخدم على اختيار الأوامر.",a:true}
+    ]
+  },
+  gr: {
+    mcq: [
+      {q:"ما المقصود بمهارات معالجة الرسومات التعليمية؟",o:["القدرة على إعداد ومعالجة الرسومات باستخدام التقنيات والبرامج الحديثة","حفظ أسماء الألوان فقط","كتابة النصوص دون صور","استخدام الأجهزة دون برامج"],a:0},
+      {q:"تنبع أهمية تنمية مهارات معالجة الرسومات التعليمية من الحاجة إلى:",o:["تقليل استخدام التكنولوجيا","تمكين الطلاب من توظيف التقنيات في التعليم والتعلم","إلغاء الأنشطة التعليمية","الاعتماد على الحفظ فقط"],a:1},
+      {q:"تتكون المهارات الفنية وجمالياتها من جانبين أساسيين هما:",o:["السمعي والحركي","العلمي والرياضي","العلمي الذهني والبصري التشكيلي","اللغوي والاجتماعي"],a:2},
+      {q:"تساعد مهارة الملاحظة الطالب على:",o:["ابتكار أشكال جديدة فورًا","تنفيذ العمل دون مشاهدة","تغيير خطوات العمل","التعرف على خطوات العمل من خلال مشاهدة الأداء"],a:3},
+      {q:"تعتمد مهارة المحاكاة على:",o:["أداء نفس الطريقة أو الخطوات التي شاهدها الطالب","التصرف بحرية دون مشاهدة","ابتكار طريقة مختلفة دائمًا","تجنب تقليد الأداء"],a:0}
+    ],
+    tf: [
+      {q:"تساعد مهارة الملاحظة الطالب على التعرف على خطوات العمل قبل أدائه.",a:true},
+      {q:"المحاكاة تعني أن يبتكر الطالب طريقة مختلفة تمامًا عما شاهده.",a:false},
+      {q:"التجريب يتيح للطالب التصرف بحرية والتعرف على أخطائه من خلال المحاولات المتكررة.",a:true},
+      {q:"الممارسة تؤدي إلى زيادة سرعة العمل وتقليل الأخطاء.",a:true},
+      {q:"الإتقان يتصف بالتردد وكثرة الأخطاء.",a:false}
+    ]
+  }
+};
+const quizSubject = document.getElementById('quizSubject');
+const quizType = document.getElementById('quizType');
+const quizQuestions = document.getElementById('quizQuestions');
+const quizResult = document.getElementById('quizResult');
+function renderQuiz(){
+  const questions = quizBank[quizSubject.value][quizType.value];
+  quizResult.hidden = true;
+  quizQuestions.replaceChildren();
+  questions.forEach((item,index)=>{
+    const box=document.createElement('div'); box.className='quiz-question';
+    const p=document.createElement('p'); p.textContent=(index+1)+'. '+item.q; box.append(p);
+    const options=quizType.value==='mcq'?item.o:['صح','خطأ'];
+    options.forEach((option,j)=>{
+      const label=document.createElement('label'); label.className='quiz-option';
+      const input=document.createElement('input'); input.type='radio'; input.name='quiz_'+index; input.value=j;
+      label.append(input,document.createTextNode(option)); box.append(label);
+    });
+    quizQuestions.append(box);
+  });
+}
+quizSubject.addEventListener('change',renderQuiz);
+quizType.addEventListener('change',renderQuiz);
+document.getElementById('resetQuiz').addEventListener('click',renderQuiz);
+document.getElementById('gradeQuiz').addEventListener('click',()=>{
+  const questions=quizBank[quizSubject.value][quizType.value];
+  let score=0, unanswered=0;
+  [...quizQuestions.children].forEach((box,index)=>{
+    const selected=box.querySelector('input:checked');
+    const item=questions[index];
+    if(!selected){unanswered++;return;}
+    const val=Number(selected.value);
+    const correct=quizType.value==='mcq'?item.a:(item.a?0:1);
+    if(val===correct) score++;
+    const feedback=document.createElement('p');
+    feedback.className='quiz-note';
+    feedback.textContent=val===correct?'✓ إجابة صحيحة':'✗ الإجابة الصحيحة: '+(quizType.value==='mcq'?item.o[item.a]:(item.a?'صح':'خطأ'));
+    box.append(feedback);
+  });
+  quizResult.hidden=false;
+  quizResult.textContent='نتيجتك: '+score+' من '+questions.length+' درجات.'+(unanswered?' لم تجيبي عن '+unanswered+' سؤال/أسئلة.':'');
+});
+renderQuiz();
+
 </script>
 </body>
 </html>
